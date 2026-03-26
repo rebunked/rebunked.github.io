@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steven Taras — Engineering Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --accent: #c8f04a;
+    --accent2: #4af0c8;
+    --muted: #3a3a3a;
+    --text: #e8e8e8;
+    --text-dim: #888;
+    --card-bg: #121212;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(10,10,10,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,240,74,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,240,74,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 0%, transparent 100%);
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 480px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-stats {
+    margin-top: 48px;
+    display: flex;
+    gap: 48px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .stat-item { border-left: 2px solid var(--accent); padding-left: 16px; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+  .hero-scroll {
+    position: absolute;
+    right: 48px;
+    bottom: 72px;
+    writing-mode: vertical-rl;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.9s forwards;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 60px;
+  }
+
+  /* PROJECTS GRID */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,240,74,0.04) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover {
+    border-color: rgba(200,240,74,0.35);
+    transform: translateY(-2px);
+  }
+  .project-card:hover::before { opacity: 1; }
+
+  /* Card size variants */
+  .card-xl { grid-column: span 7; }
+  .card-lg { grid-column: span 5; }
+  .card-md { grid-column: span 4; }
+  .card-sm { grid-column: span 4; }
+
+  .card-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    font-size: 20px;
+    background: rgba(200,240,74,0.06);
+    transition: background 0.3s;
+  }
+  .project-card:hover .card-icon { background: rgba(200,240,74,0.12); }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .card-title-sm {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 24px;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .project-card:hover .tag {
+    border-color: rgba(200,240,74,0.2);
+    color: #aaa;
+  }
+  .tag-accent {
+    border-color: rgba(200,240,74,0.3);
+    color: var(--accent);
+    background: rgba(200,240,74,0.05);
+  }
+
+  .card-metrics {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .metric { }
+  .metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent2);
+    line-height: 1;
+  }
+  .metric-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 48px;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .skill-group {
+    background: var(--card-bg);
+    padding: 36px;
+  }
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .skill-list li {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .skill-list li::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 10px;
+  }
+
+  /* RESEARCH + AWARDS */
+  .highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 0;
+  }
+  .highlight-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 36px;
+  }
+  .highlight-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .highlight-card p {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .highlight-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid rgba(74, 240, 200, 0.3);
+    color: var(--accent2);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  /* CONTACT */
+  #contact {
+    text-align: center;
+    padding: 100px 48px;
+    position: relative;
+  }
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(200,240,74,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-email {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 5vw, 56px);
+    letter-spacing: 2px;
+    color: var(--text);
+    margin: 20px 0;
+  }
+  .contact-email a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .contact-email a:hover { opacity: 0.75; }
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .contact-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ACCENT LINE */
+  .line-accent {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .hero { padding: 0 24px 60px; }
+    .card-xl, .card-lg, .card-md, .card-sm { grid-column: span 12; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .highlights { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 28px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .divider { margin: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ST</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Engineering Portfolio — Brock University, 2026</div>
+  <h1 class="hero-name">Steven<br><span>Taras</span></h1>
+  <p class="hero-sub">Mechanical engineering student with hands-on experience in robotics, control systems, structural analysis, and manufacturing simulation. Seeking a co-op position beginning April 2026.</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">3.9</div>
+      <div class="stat-label">GPA</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">9+</div>
+      <div class="stat-label">Projects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">NSERC</div>
+      <div class="stat-label">Research Award</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$40K</div>
+      <div class="stat-label">Business Revenue</div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected Work</div>
+  <h2 class="section-title">Engineering Projects</h2>
+
+  <div class="projects-grid">
+
+    <!-- Multi-Axis Robotic Arm -->
+    <div class="project-card card-xl reveal">
+      <div class="card-number">01 — CONTROL SYSTEMS / MECHANICAL DESIGN</div>
+      <div class="card-icon">🤖</div>
+      <div class="card-title">Multi-Axis Robotic Arm</div>
+      <p class="card-desc">Designed, built, and programmed a 6 degree-of-freedom robotic arm from scratch. Implemented PID control algorithms in Python and developed a custom user interface for real-time control. Mechanical design carried out in Fusion 360, enabling multi-axis articulation with precision positioning.</p>
+      <div class="card-tags">
+        <span class="tag tag-accent">Python</span>
+        <span class="tag tag-accent">PID Control</span>
+        <span class="tag">Fusion 360</span>
+        <span class="tag">FDM Printing</span>
+        <span class="tag">6-DOF</span>
+      </div>
+    </div>
+
+    <!-- Temperature Control -->
+    <div class="project-card card-lg reveal" style="transition-delay:0.1s">
+      <div class="card-number">02 — SYSTEMS MODELLING</div>
+      <div class="card-icon">🌡️</div>
+      <div class="card-title">Temperature Control System for 3D Printer</div>
+      <p class="card-desc">Modelled the hot-end heating dynamics of a 3D printer as a first-order thermal system. Derived the open-loop transfer function and designed a PI controller using MATLAB and Simulink, meeting all performance requirements for the extrusion process.</p>
+      <div class="card-metrics">
+        <div class="metric">
+          <div class="metric-val">26.5s</div>
+          <div class="metric-key">Settling Time</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">3.5%</div>
+          <div class="metric-key">Overshoot</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0%</div>
+          <div class="metric-key">Steady-State Error</div>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-accent">MATLAB</span>
+        <span class="tag tag-accent">Simulink</span>
+        <span class="tag">PI Controller</span>
+        <span class="tag">Laplace Transforms</span>
+      </div>
+    </div>
+
+    <!-- Roller Coaster Truss -->
+    <div class="project-card card-lg reveal" style="transition-delay:0.05s">
+      <div class="card-number">03 — STRUCTURAL ANALYSIS</div>
+      <div class="card-icon">🎢</div>
+      <div class="card-title">Roller Coaster Truss Design</div>
+      <p class="card-desc">Designed and analyzed a full truss support structure for a roller coaster track. Calculated dynamic loading across five cart positions using normal-tangential coordinate systems and energy conservation. Sized members to satisfy an 8 kN force limit while minimizing member count.</p>
+      <div class="card-metrics">
+        <div class="metric">
+          <div class="metric-val">6011N</div>
+          <div class="metric-key">Max Member Force</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1.33</div>
+          <div class="metric-key">Factor of Safety</div>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-accent">Truzme</span>
+        <span class="tag">Static Equilibrium</span>
+        <span class="tag">Joint Analysis</span>
+        <span class="tag">Poly Bridge 2</span>
+      </div>
+    </div>
+
+    <!-- Wind Tunnel -->
+    <div class="project-card card-md reveal" style="transition-delay:0.15s">
+      <div class="card-number">04 — FLUID DYNAMICS</div>
+      <div class="card-icon">💨</div>
+      <div class="card-title-sm">Wind Tunnel for Aerodynamic Prototyping</div>
+      <p class="card-desc">Designed and constructed a functional wind tunnel using Fusion 360 and FDM 3D printing for prototyping SFAE aerodynamic kits. Achieved airflow velocities up to 15 m/s in a 0.3 m × 0.3 m test section.</p>
+      <div class="card-tags">
+        <span class="tag tag-accent">Fusion 360</span>
+        <span class="tag">FDM Fabrication</span>
+        <span class="tag">Fluid Dynamics</span>
+      </div>
+    </div>
+
+    <!-- Tool Coating -->
+    <div class="project-card card-md reveal" style="transition-delay:0.2s">
+      <div class="card-number">05 — MANUFACTURING</div>
+      <div class="card-icon">⚙️</div>
+      <div class="card-title-sm">2D Cutting Tool Coating Analysis</div>
+      <p class="card-desc">Simulated the effect of TiN/Al₂O₃ and TiC/TiAlN coatings on workpiece temperature during 2D cutting of AISI 1045 steel using DEFORM 3D finite element software. Quantified thermal insulation benefits across coating types.</p>
+      <div class="card-metrics">
+        <div class="metric">
+          <div class="metric-val">782°C</div>
+          <div class="metric-key">Max (TiN/Al₂O₃)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">684°C</div>
+          <div class="metric-key">Max (Uncoated)</div>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-accent">DEFORM 3D</span>
+        <span class="tag">FEA</span>
+        <span class="tag">Thermal Analysis</span>
+      </div>
+    </div>
+
+    <!-- FEA Bracket -->
+    <div class="project-card card-md reveal" style="transition-delay:0.25s">
+      <div class="card-number">06 — FINITE ELEMENT ANALYSIS</div>
+      <div class="card-icon">🔩</div>
+      <div class="card-title-sm">FEA of Load Supporting Bracket</div>
+      <p class="card-desc">Conducted finite element analysis on a structural bracket under external loading conditions. Evaluated stress distribution, deformation patterns, and critical stress concentrations using Abaqus MSC to inform design improvements.</p>
+      <div class="card-tags">
+        <span class="tag tag-accent">Abaqus MSC</span>
+        <span class="tag">FEA</span>
+        <span class="tag">Stress Analysis</span>
+      </div>
+    </div>
+
+    <!-- IMU Topography -->
+    <div class="project-card card-xl reveal" style="transition-delay:0.1s">
+      <div class="card-number">07 — RESEARCH / SOFTWARE</div>
+      <div class="card-icon">🗺️</div>
+      <div class="card-title">IMU-Based Topography System</div>
+      <p class="card-desc">Developed a novel surface mapping program in MATLAB that generates characteristic surface meshes from sequential IMU measurements using grid-based sampling. Enables accurate reconstruction of uneven terrain geometry without traditional depth sensors. Validated against established measurement techniques as part of the NSERC-funded biomechanics research program. First author on a peer-reviewed paper currently under review.</p>
+      <div class="card-tags">
+        <span class="tag tag-accent">MATLAB</span>
+        <span class="tag tag-accent">NSERC Research</span>
+        <span class="tag">IMU Sensors</span>
+        <span class="tag">Biomechanics</span>
+        <span class="tag">Surface Meshing</span>
+      </div>
+    </div>
+
+    <!-- Engine Design -->
+    <div class="project-card card-sm reveal" style="transition-delay:0.2s">
+      <div class="card-number">08 — THERMODYNAMICS</div>
+      <div class="card-icon">🔥</div>
+      <div class="card-title-sm">V8 Engine Design</div>
+      <p class="card-desc">Designed a conceptual V8 internal combustion engine in Fusion 360. Modelled thermodynamic cycles, calculated compression ratios, and predicted thermal efficiency. Won a university design award for this project.</p>
+      <div class="card-tags">
+        <span class="tag tag-accent">Fusion 360</span>
+        <span class="tag">Thermodynamics</span>
+        <span class="tag tag-accent">Award Winner</span>
+      </div>
+    </div>
+
+    <!-- Proto Board -->
+    <div class="project-card card-sm reveal" style="transition-delay:0.28s">
+      <div class="card-number">09 — ELECTRONICS</div>
+      <div class="card-icon">⚡</div>
+      <div class="card-title-sm">Custom Electronics Proto-Board</div>
+      <p class="card-desc">Designed and assembled a custom prototyping board integrating voltmeters, ammeters, and signal generator interfaces for digital and control circuit testing across multiple lab courses.</p>
+      <div class="card-tags">
+        <span class="tag">PCB Design</span>
+        <span class="tag">Instrumentation</span>
+        <span class="tag">Arduino</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Toolkit</div>
+  <h2 class="section-title">Skills & Software</h2>
+  <div class="skills-layout">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Programming & Simulation</div>
+      <ul class="skill-list">
+        <li>Python (PID, control systems)</li>
+        <li>MATLAB & Simulink</li>
+        <li>Multisim</li>
+        <li>Arduino</li>
+        <li>DEFORM 3D</li>
+        <li>Abaqus MSC</li>
+      </ul>
+    </div>
+    <div class="skill-group reveal" style="transition-delay:0.1s">
+      <div class="skill-group-title">CAD & Design</div>
+      <ul class="skill-list">
+        <li>Fusion 360</li>
+        <li>Autodesk Inventor</li>
+        <li>AutoCAD</li>
+        <li>SolidWorks</li>
+        <li>FDM 3D Printing</li>
+        <li>CNC Surface Prep</li>
+      </ul>
+    </div>
+    <div class="skill-group reveal" style="transition-delay:0.2s">
+      <div class="skill-group-title">Engineering Disciplines</div>
+      <ul class="skill-list">
+        <li>Control Theory</li>
+        <li>Structural Analysis</li>
+        <li>Finite Element Analysis</li>
+        <li>Fluid Dynamics</li>
+        <li>Thermodynamics</li>
+        <li>Manufacturing Processes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESEARCH & AWARDS -->
+<section id="research">
+  <div class="section-label">Recognition & Research</div>
+  <h2 class="section-title">Highlights</h2>
+  <div class="highlights">
+    <div class="highlight-card reveal">
+      <div class="highlight-badge">NSERC USRA — 2025</div>
+      <h3>Biomechanics Research</h3>
+      <p>Received a nationally competitive NSERC Undergraduate Student Research Award, granted to fewer than 5% of applicants. Developed novel IMU-based terrain mapping software with Prof. Ryan Schroeder at Brock University. Presented findings at the Ontario Biomechanics Conference and the Brock Research Symposium. First author on a biomechanics paper currently under peer review.</p>
+    </div>
+    <div class="highlight-card reveal" style="transition-delay:0.1s">
+      <div class="highlight-badge">University Award — 2024 / 2026</div>
+      <h3>Academic & Design Awards</h3>
+      <p>Received the Showcasing Engineering Excellence award in 2024. Won a university design award for modelling of a V8 engine using Fusion 360 in 2026. Maintains a 3.9 GPA across all engineering coursework including Applied AI, Fluid Dynamics, Manufacturing Processes, and Systems Modelling.</p>
+    </div>
+    <div class="highlight-card reveal" style="transition-delay:0.05s">
+      <div class="highlight-badge">Founder — 2020–2025</div>
+      <h3>Flawless Floors Coating</h3>
+      <p>Co-founded a flooring company installing epoxy and thermoplastic resin systems to commercial and residential spaces. Generated $40,000 in profit over a six-month period while managing employees, coordinating job schedules, operating industrial machinery, tracking expenses, and filing taxes.</p>
+    </div>
+    <div class="highlight-card reveal" style="transition-delay:0.15s">
+      <div class="highlight-badge">Royal Conservatory — 2022</div>
+      <h3>Level 10 Classical Piano</h3>
+      <p>Completed Level 10 Classical Piano, Music Theory, and History at the Royal Conservatory of Music with a 4.0 GPA. Demonstrates sustained dedication, technical precision, and the ability to master complex systems — qualities that transfer directly to engineering practice.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title" style="margin-bottom:8px">Available April 2026</h2>
+  <p style="color:var(--text-dim); font-size:14px; margin-bottom: 24px;">Seeking engineering co-op — open to mechanical, manufacturing, controls, or research roles</p>
+  <div class="contact-email">
+    <a href="mailto:Steven3taras@gmail.com">Steven3taras@gmail.com</a>
+  </div>
+  <div class="contact-info">
+    <span class="contact-item">📍 Fort Erie, ON</span>
+    <span class="contact-item">📞 289-690-3353</span>
+    <span class="contact-item">🎓 Brock University BEng 2028</span>
+  </div>
+</section>
+
+<footer>
+  <p>Steven Taras — Engineering Portfolio</p>
+  <p>Brock University · BEng · Class of 2028</p>
+</footer>
+
+<script>
+  // Intersection observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
